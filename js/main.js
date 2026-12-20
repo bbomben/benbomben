@@ -8,21 +8,51 @@
     const dots = [...field.children];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    // Hover: dots near the pointer swell and turn orange.
-    const radius = 110; // px
+    // Hover: dots near the pointer swell and turn orange, the one under it turns blue.
+    const REACH = 1.8;   // how far the effect spreads, in dot spacings
+    const GROW = 0.35;   // how much the nearest dot grows (0.35 = 35% bigger)
+    const TARGET = 0.35; // how close the cursor has to be to turn a dot blue, in dot spacings
+    let blue = null, touch = false;
     const onMove = e => {
-      for (const d of dots) {
-        const r = d.getBoundingClientRect();
-        const dist = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
-        const t = Math.max(0, 1 - dist / radius);
-        d.style.setProperty('--s', (1 + t * 0.9).toFixed(2));
+      if (e.type !== 'click') touch = e.pointerType === 'touch'; // Safari calls a tap's click a mouse click
+      const spots = dots.map(d => {
+        const r = d.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        return { d, x, size: r.width, dist: Math.hypot(e.clientX - x, e.clientY - y) };
+      });
+      const spacing = spots[1].x - spots[0].x;
+      const near = spots.reduce((a, b) => b.dist < a.dist ? b : a);
+      // Fingers are less precise than a cursor, so a tap picks whichever dot is nearest.
+      const reach = touch ? spacing : Math.max(TARGET * spacing, near.size / 2 + 1);
+      blue = near.dist <= reach ? near.d : null;
+      for (const { d, dist } of spots) {
+        const t = Math.max(0, 1 - dist / (REACH * spacing));
+        d.style.setProperty('--s', (1 + (still ? 0 : t * GROW)).toFixed(2));
         d.classList.toggle('hot', t > 0.55);
+        d.classList.toggle('on', d === blue);
       }
     };
-    const reset = () => dots.forEach(d => { d.style.removeProperty('--s'); d.classList.remove('hot'); });
-    if (!still) {
-      field.parentElement.addEventListener('pointermove', onMove);
-      field.parentElement.addEventListener('pointerleave', reset);
-    }
+    const reset = () => {
+      blue = null;
+      dots.forEach(d => { d.style.removeProperty('--s'); d.classList.remove('hot', 'on'); });
+    };
+    const area = field.parentElement;
+    area.addEventListener('pointermove', onMove);
+    area.addEventListener('pointerdown', onMove);
+    area.addEventListener('pointerleave', reset);
+
+    // Click: announce the blue dot. js/popups.js opens an image from it.
+    const announce = (dot, keyboard) => {
+      const r = dot.getBoundingClientRect();
+      field.dispatchEvent(new CustomEvent('dotclick', { detail: { x: r.left + r.width / 2, y: r.top + r.height / 2, keyboard } }));
+    };
+    field.addEventListener('click', e => {
+      if (!e.detail) { // Enter or Space on the keyboard: pick any dot
+        const shown = dots.filter(d => d.offsetWidth);
+        return announce(shown[Math.floor(Math.random() * shown.length)], true);
+      }
+      onMove(e);
+      if (blue) announce(blue, false);
+      if (touch) setTimeout(reset, 400);
+    });
   }
 }
