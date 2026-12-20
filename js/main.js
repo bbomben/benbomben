@@ -1,5 +1,18 @@
 /* Ben Bomben — shared site script. Loaded on every page. */
 {
+  // The name shrinks into the top left corner over the first bit of scrolling.
+  const name = document.querySelector('.wordmark');
+  if (name) {
+    const shrink = () => {
+      const distance = name.offsetHeight * 0.8; // full size again this close to the top
+      name.style.setProperty('--t', Math.min(1, Math.max(0, scrollY / distance)).toFixed(3));
+    };
+    addEventListener('scroll', shrink, { passive: true });
+    addEventListener('resize', shrink);
+    shrink();
+  }
+}
+{
   // Build the dot field (18 columns x 10 rows) wherever a .dots element exists.
   const field = document.querySelector('.dots');
   if (field) {

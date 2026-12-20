@@ -31,6 +31,9 @@
   --dot-size: 8;
   --dot-blue-grow: 2.2; /* how much the blue dot swells: 2.2 = 2.2 times its size */
 
+  /* PHOTOGRAPHY PAGE: white space between the photos, same idea */
+  --photo-gap: 54;
+
   /* Colour (sampled from the Adobe XD design) */
   --bg: #f2f2f2;
   --ink: #000000;
@@ -100,26 +103,58 @@ button:focus-visible {
   outline-offset: 4px;
 }
 
-/* ---------- Header (shared by every page) ---------- */
+/* ---------- Header (shared by every page) ----------
+   The name stays in the top left corner and links home. --t goes from 0 to 1
+   over the first bit of scrolling (js/main.js) and shrinks it from full size to
+   NAME SIZE WHEN SCROLLED: 0.435 = 43.5% of full size. */
 .site-header {
+  --name: calc(92 * var(--u)); /* size of the name */
+  --name-bottom: calc(50 * var(--u) + 0.92 * var(--name));
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
+  min-height: var(--name-bottom); /* the name is fixed, so keep its place free */
   padding: calc(50 * var(--u)) var(--gutter) 0;
 }
+/* Strip in the page colour that everything slides under, so the name stays readable */
+.site-header::before {
+  content: "";
+  position: fixed;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: calc(86 * var(--u));
+  background: var(--bg);
+}
+html {
+  scroll-padding-top: calc(110 * var(--u)); /* nothing scrolls into view behind the strip */
+}
 .wordmark {
+  position: fixed;
+  z-index: 6;
+  left: var(--gutter);
+  top: calc((50 - 24 * var(--t, 0)) * var(--u));
+  transform: scale(calc(1 - (1 - 0.435) * var(--t, 0)));
+  transform-origin: 0 0;
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: calc(92 * var(--u));
+  font-size: var(--name);
   line-height: 0.82;
   letter-spacing: 0.1em; /* XD tracking 100 */
   color: var(--accent);
   white-space: nowrap;
-  justify-self: start;
   padding-top: 0.1em;
+}
+/* Once small, the whole height of the strip can be clicked */
+.wordmark::after {
+  content: "";
+  position: absolute;
+  inset: calc(-55 * var(--t, 0) * var(--u));
 }
 
 .site-nav {
+  grid-column: 2;
+  position: relative;
+  z-index: 5; /* scrolls away over the strip */
   font-size: calc(var(--nav-text) * var(--text-u));
 }
 .site-nav ul {
@@ -447,6 +482,136 @@ main {
   margin-top: calc(60 * var(--u));
 }
 
+/* Photography page. The layout is written by tools/photos.py: columns of rows,
+   each row one big photo or two small ones. --r is a photo's width / height,
+   so the photos in a row end up the same height, uncropped. */
+.gallery {
+  margin-top: calc(60 * var(--u));
+}
+.photos {
+  grid-column: 1 / -1;
+  --gap: calc(var(--photo-gap) * var(--u));
+  margin-top: var(--gap);
+  display: grid;
+  grid-template-columns: repeat(
+    4,
+    minmax(0, 1fr)
+  ); /* COLUMNS in tools/photos.py */
+  gap: var(--gap);
+}
+.photo-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* all columns end level */
+  gap: inherit;
+}
+.photo-row {
+  display: flex;
+  align-items: flex-start;
+  gap: inherit;
+}
+.photo {
+  flex: calc(100 * var(--r)) 1 0; /* 100: below 1, a row would not fill up */
+  aspect-ratio: var(--r);
+  background: #ddd; /* while it downloads */
+  transition: transform var(--slow) var(--ease);
+}
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Hover: the photo grows a little into the white space around it */
+@media (hover: hover) {
+  .photo:hover {
+    transform: scale(1.025);
+  }
+}
+.photo.away {
+  visibility: hidden; /* it is open in the viewer */
+}
+
+/* Photo viewer: a clicked photo, filling the screen. See js/viewer.js */
+.viewer {
+  --side: max(84px, 100 * var(--u)); /* room for the arrows */
+  --edge: max(24px, 40 * var(--u));
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.viewer[open] {
+  display: grid;
+  place-items: center;
+}
+.viewer::backdrop {
+  background: none;
+}
+.viewer-photo {
+  width: min(
+    100vw - 2 * var(--side),
+    (100 * var(--vh) - 2 * var(--edge)) * var(--r)
+  );
+  height: auto;
+  aspect-ratio: var(--r);
+  transform-origin: 0 0;
+  background: #ddd center / 100% 100%;
+}
+.viewer-button {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0;
+  transition:
+    color var(--fast) var(--ease),
+    opacity var(--slow) var(--ease);
+}
+.viewer.ready .viewer-button {
+  opacity: 1;
+}
+.viewer-button:hover {
+  color: var(--accent);
+}
+.viewer-button svg {
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.viewer-close {
+  top: 20px;
+  right: 20px;
+}
+.viewer-previous,
+.viewer-next {
+  top: calc(50% - 22px);
+}
+.viewer-previous {
+  left: 20px;
+}
+.viewer-next {
+  right: 20px;
+}
+
 /* ---------- Retro pixel cursors ----------
    The drawings are in assets/cursors. The two numbers are the exact spot that
    clicks. Delete this whole block to go back to normal cursors. */
@@ -459,7 +624,9 @@ html,
 }
 a,
 .dots:has(.on),
-.popup-button {
+.popup-button,
+.viewer-button,
+.viewer-photo {
   cursor:
     url("../assets/cursors/hand.svg") 7 1,
     url("../assets/cursors/hand.png") 7 1,
@@ -495,7 +662,9 @@ a,
 
 /* ---------- Responsive ---------- */
 /* Phones and upright tablets: everything stacks in one column, still one screen */
-@media (max-width: 600px), (max-width: 900px) and (max-aspect-ratio: 5/4), (max-width: 1100px) and (max-aspect-ratio: 1/1) {
+@media (max-width: 600px),
+  (max-width: 900px) and (max-aspect-ratio: 5/4),
+  (max-width: 1100px) and (max-aspect-ratio: 1/1) {
   :root {
     --u: min(100vw / 780, 100 * var(--vh) / 1100);
     --text-u: clamp(clamp(0.7px, 0.148 * var(--vh), 0.875px), var(--u), 1.15px);
@@ -504,7 +673,11 @@ a,
   }
   .site-header {
     grid-template-columns: 1fr;
-    gap: max(8px, 22 * var(--u));
+    padding-top: calc(var(--name-bottom) + max(8px, 22 * var(--u)));
+  }
+  .site-nav {
+    grid-column: 1;
+    z-index: auto; /* sits below the name here, so it scrolls away under the strip */
   }
   .site-nav ul {
     gap: 0.5em;
@@ -527,8 +700,45 @@ a,
   .dots i:nth-child(n + 101) {
     display: none;
   }
+  .photos {
+    grid-template-columns: repeat(
+      2,
+      minmax(0, 1fr)
+    ); /* four columns, two by two */
+    --gap: calc(
+      var(--photo-gap) * min(var(--u), 0.5px)
+    ); /* smaller photos, smaller gaps */
+  }
   .section-body p {
     max-width: none;
+  }
+}
+/* Phones: one column, with the rows of all four back in file name order */
+@media (max-width: 600px) {
+  .photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .photo-column {
+    display: contents;
+  }
+  .viewer {
+    --side: 5vw;
+    --edge: 72px;
+  }
+  .viewer-close {
+    top: 14px;
+    right: calc(5vw - 10px);
+  }
+  .viewer-previous,
+  .viewer-next {
+    top: auto;
+    bottom: 14px;
+  }
+  .viewer-previous {
+    left: calc(5vw - 10px);
+  }
+  .viewer-next {
+    right: calc(5vw - 10px);
   }
 }
 @media (max-width: 520px) {
