@@ -7,16 +7,21 @@ index.html              landing page (from the Adobe XD "Web 1920 – 1" artboar
 css/style.css           shared styles + design tokens (colours, fonts, spacing, motion)
 js/main.js              shared script (name shrinks on scroll, dot field: hover effect and clicks)
 js/morph.js             hover morphs (nav words to line graphics, "about" to a phrase)
-js/viewer.js            click a photo to expand it (photography page)
+js/viewer.js            click a photo to expand it (photography and project pages)
 js/popups.js            image popups opened from the blue dot (landing page)
+js/transition.js        dissolve and focus effect when going to photography or architecture
 assets/img/             images
 assets/cursors/         pixel cursors (SVG, with PNG copies for browsers that need them)
-architecture/index.html placeholder
+architecture/index.html project previews, written by "npm run projects"
+architecture/*/         a page for every project, same
+architecture/projects.js image list for the landing page popups, same
 objects/index.html      placeholder
 photography/index.html  photo layout, written by "npm run photos"
 photography/photos.js   photo list for the landing page popups, same
 photo-uploads/          put full-size photos here (see "Adding photos")
 tools/photos.py         makes the web-size photos and the layout
+project-uploads/        put a folder for every project here (see "Adding projects")
+tools/projects.py       makes the web-size project images, the previews and the project pages
 contact/index.html      placeholder
 influences/index.html   placeholder, linked from "about" on the landing page
 ```
@@ -29,6 +34,9 @@ influences/index.html   placeholder, linked from "about" on the landing page
 
 Hover effects live in `css/style.css` (nav underline, "+" rotation), `js/main.js` (dot field) and `js/morph.js` (nav graphics, "about" phrase). To turn the nav graphics off, set `NAV_GRAPHICS` to `false` at the top of `js/morph.js`.
 
+## Page transition
+Choosing photography or architecture in the menu dissolves the current page, and the images of the next one come forward from blurry to in focus. Speed, blur and distance are at the top of `js/transition.js`. A page takes part when it loads that file in its `<head>`; remove the line to turn it off. It does not run for visitors who ask their device for less motion.
+
 ## Adding photos
 1. Put JPG, PNG, WebP or TIFF files in `photo-uploads/`. Full size is fine, around 2400px wide or more is ideal.
 2. Run `npm run photos`. It needs Python with Pillow (`pip install pillow`).
@@ -39,8 +47,27 @@ Web-size copies go in `assets/img/photography/`, with location and camera data r
 
 Photos named in `photo-uploads/big.txt` are shown big, all others small and in pairs. Add or remove a name there and run the command again. The script moves photos a little from file name order so that small pairs don't stack up into a grid. That needs about one big photo for every pair; with fewer, it tells you how many pairs still stack.
 
+## Adding projects
+1. Make a folder in `project-uploads/`, for example `01 Delft library`. The number sets the order on the page, the rest is the title.
+2. Put the images in it. `hero.jpg` is the preview on the architecture page and the large image on the project page. Without a `hero`, the first image is used. The others follow in file name order; words in a name (`02 site plan.jpg`) are read out by screen readers.
+3. Add a `text.txt`. Facts go at the top, one per line; use any you like, or none. After an empty line comes the text, where every line is a paragraph:
+
+   ```
+   Location: Delft, Netherlands
+   Year: 2023
+   Type: Library
+
+   First paragraph.
+   Second paragraph.
+   ```
+4. Run `npm run projects`.
+
+The command writes the previews, a page for every project, and the previous / next links, where the last project leads back to the first. Run it again after any change, also after changing the menu or `<head>` in `architecture/index.html`, because the project pages copy those. To remove a project, delete its folder and run it again. A title with characters Windows does not allow in folder names can go in `text.txt`: `Title: What is a house?`.
+
+`project-uploads/` does not need to go on the web host. White space between the previews is `--project-gap` and `--project-row-gap` at the top of `css/style.css`. How many images share a row on a project page is `ROW` at the top of `tools/projects.py`.
+
 ## Image popups
-Clicking a blue dot opens a random image from the site. There is no list to update: `npm run photos` lists the photography page's photos in `photography/photos.js`, and `js/popups.js` follows the links from the landing page and collects every `<img>` inside `<main>` on the pages it finds. The popup's title is the page's `<title>` up to the " · ". This needs a web server (`npm run dev` or the live site); opened by double-clicking `index.html`, it only finds the photography photos and the landing page's own images.
+Clicking a blue dot opens a random image from the site. There is no list to update: `npm run photos` and `npm run projects` list their images in `photography/photos.js` and `architecture/projects.js`, and `js/popups.js` follows the links from the landing page and collects every `<img>` inside `<main>` on the pages it finds. The popup's title is the project's name, or the page's `<title>` up to the " · ". This needs a web server (`npm run dev` or the live site); opened by double-clicking `index.html`, it only finds the photos, the project images and the landing page's own images.
 
 ## Notes
 - Font is N27 Regular + Bold (atipo), self-hosted from `assets/fonts/`. Wordmark tracking 100 (0.1em), nav tracking 20 (0.02em), matching XD.

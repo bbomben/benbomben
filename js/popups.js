@@ -1,9 +1,10 @@
 /* Ben Bomben — image popups. Clicking a blue dot opens a random image from the
    site in a small window that can be dragged, enlarged or closed.
 
-   There is no image list to maintain: it starts with the photography page's
-   photos (photography/photos.js, written by "npm run photos"), then follows the
-   links on this page and collects every <img> inside <main> on the pages it finds. */
+   There is no image list to maintain: it starts with the photos and the project
+   images (photography/photos.js and architecture/projects.js, written by "npm run
+   photos" and "npm run projects"), then follows the links on this page and
+   collects every <img> inside <main> on the pages it finds. */
 {
   // ---------- Settings ----------
   const SIZE = 0.27; // how big popups open, as a share of the screen
@@ -20,9 +21,9 @@
     const tidy = url => url.split(/[?#]/)[0].replace(/index\.html$/, '');
     const findImages = async () => {
       const images = new Map(), seen = new Set([tidy(location.href)]);
-      for (const { src, alt } of window.sitePhotos || []) {
+      for (const { src, alt, page = 'Photography' } of [...window.sitePhotos || [], ...window.siteProjects || []]) {
         const url = new URL(src, root).href;
-        images.set(url, { src: url, page: 'Photography', alt });
+        images.set(url, { src: url, page, alt });
       }
       const read = (doc, base) => {
         const page = doc.title.split(' · ')[0];

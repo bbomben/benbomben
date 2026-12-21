@@ -5,15 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f2f2">
   <title>Architecture · Ben Bomben</title>
-  <meta name="claude:search" content="Architecture page of a designer portfolio site, currently a placeholder with the shared orange wordmark header and navigation.">
+  <meta name="claude:search" content="Architecture page of a designer portfolio site: small project images standing on a shared line in generous white space, each with a bold orange title, under the shared orange wordmark header and navigation.">
   <meta name="description" content="Architecture by Ben Bomben.">
   <link rel="preload" href="../assets/fonts/N27-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/N27-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/transition.js"></script>
+  <!-- A clicked project image grows into place on its own page, in browsers that can do it -->
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
 </head>
 <body>
   <header class="site-header">
-    <a class="wordmark" href="../index.html" aria-label="Ben Bomben, home"><span>BEN</span> <span>BOMBEN</span></a>
+    <div class="name-bar"><a class="wordmark" href="../index.html" aria-label="Ben Bomben, home"><span>BEN</span> <span>BOMBEN</span></a></div>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="../architecture/index.html" aria-current="page">architecture</a></li>
@@ -25,12 +28,41 @@
   </header>
 
   <main>
-    <section class="section coming-soon">
-      <h2 class="section-label"><span class="plus" aria-hidden="true">+</span> architecture</h2>
-      <div class="section-body">
-        <p>This page is being designed. Check back soon.</p>
+    <!-- projects:start (written by "npm run projects", anything typed in here gets replaced) -->
+    <section class="section gallery">
+      <h1 class="section-label"><span class="plus" aria-hidden="true">+</span> architecture</h1>
+      <div class="projects">
+        <a class="project" href="hybrid-adaptability/index.html">
+          <img src="../assets/img/architecture/hero-3e4d80e7-1600.jpg" srcset="../assets/img/architecture/hero-3e4d80e7-400.jpg 400w, ../assets/img/architecture/hero-3e4d80e7-800.jpg 800w, ../assets/img/architecture/hero-3e4d80e7-1600.jpg 1600w, ../assets/img/architecture/hero-3e4d80e7-2400.jpg 2400w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="3427" height="2289" alt="" class="project-image" style="--r: 1.4972; view-transition-name: project-hybrid-adaptability">
+          <h2 class="project-title"><span>Hybrid Adaptability</span></h2>
+        </a>
+        <a class="project" href="light-house/index.html">
+          <img src="../assets/img/architecture/hero-65eb5b8f-1600.jpg" srcset="../assets/img/architecture/hero-65eb5b8f-400.jpg 400w, ../assets/img/architecture/hero-65eb5b8f-800.jpg 800w, ../assets/img/architecture/hero-65eb5b8f-1600.jpg 1600w, ../assets/img/architecture/hero-65eb5b8f-2400.jpg 2400w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="5901" height="3310" alt="" class="project-image" style="--r: 1.7828; view-transition-name: project-light-house">
+          <h2 class="project-title"><span>Light House</span></h2>
+        </a>
+        <a class="project" href="youth-shelter/index.html">
+          <img src="../assets/img/architecture/hero-f5b98a83-1600.jpg" srcset="../assets/img/architecture/hero-f5b98a83-400.jpg 400w, ../assets/img/architecture/hero-f5b98a83-800.jpg 800w, ../assets/img/architecture/hero-f5b98a83-1600.jpg 1600w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="2000" height="2500" alt="" class="project-image" style="--r: 0.8000; view-transition-name: project-youth-shelter">
+          <h2 class="project-title"><span>Youth Shelter</span></h2>
+        </a>
+        <a class="project" href="research-cabin/index.html">
+          <img src="../assets/img/architecture/hero-6511d775-1600.jpg" srcset="../assets/img/architecture/hero-6511d775-400.jpg 400w, ../assets/img/architecture/hero-6511d775-800.jpg 800w, ../assets/img/architecture/hero-6511d775-1600.jpg 1600w, ../assets/img/architecture/hero-6511d775-2400.jpg 2400w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="3814" height="2435" alt="" class="project-image" style="--r: 1.5663; view-transition-name: project-research-cabin">
+          <h2 class="project-title"><span>Research Cabin</span></h2>
+        </a>
+        <a class="project" href="ocadu/index.html">
+          <img src="../assets/img/architecture/hero-cc485efa-1600.jpg" srcset="../assets/img/architecture/hero-cc485efa-400.jpg 400w, ../assets/img/architecture/hero-cc485efa-800.jpg 800w, ../assets/img/architecture/hero-cc485efa-1600.jpg 1600w, ../assets/img/architecture/hero-cc485efa-2400.jpg 2400w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="3438" height="2750" alt="" class="project-image" style="--r: 1.2502; view-transition-name: project-ocadu">
+          <h2 class="project-title"><span>OCADU</span></h2>
+        </a>
+        <a class="project" href="bologna-forum/index.html">
+          <img src="../assets/img/architecture/hero-5790712c-1125.jpg" srcset="../assets/img/architecture/hero-5790712c-400.jpg 400w, ../assets/img/architecture/hero-5790712c-800.jpg 800w, ../assets/img/architecture/hero-5790712c-1125.jpg 1125w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="1125" height="1406" alt="" class="project-image" style="--r: 0.8001; view-transition-name: project-bologna-forum">
+          <h2 class="project-title"><span>Bologna Forum</span></h2>
+        </a>
+        <a class="project" href="visitor-center/index.html">
+          <img src="../assets/img/architecture/hero-60ee2a8c-1600.jpg" srcset="../assets/img/architecture/hero-60ee2a8c-400.jpg 400w, ../assets/img/architecture/hero-60ee2a8c-800.jpg 800w, ../assets/img/architecture/hero-60ee2a8c-1600.jpg 1600w" sizes="(max-width: 600px) 72vw, (max-width: 1100px) and (orientation: portrait) 40vw, 20vw" width="2500" height="2500" alt="" class="project-image" style="--r: 1.0000; view-transition-name: project-visitor-center">
+          <h2 class="project-title"><span>Visitor Center</span></h2>
+        </a>
       </div>
     </section>
+    <!-- projects:end -->
   </main>
 
   <script src="../js/main.js"></script>
