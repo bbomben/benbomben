@@ -1069,15 +1069,7 @@ a,
     grid-row: auto;
   }
   .contact .dots {
-    order: 1; /* below the form, a band of 18 x 5 */
-    width: 100%;
-    height: 25vw;
-    margin: 10px 0 0;
-    grid-template-columns: repeat(18, minmax(0, 1fr));
-    grid-template-rows: repeat(5, minmax(0, 1fr));
-  }
-  .contact .dots i:nth-child(n + 91) {
-    display: none;
+    display: none; /* only next to the form, on wider screens */
   }
   .hero-media {
     grid-column: 1;
