@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f2f2">
   <title>Contact · Ben Bomben</title>
-  <meta name="claude:search" content="Contact page of a designer portfolio site, currently a placeholder with the shared orange wordmark header and navigation.">
-  <meta name="description" content="Contact by Ben Bomben.">
+  <meta name="claude:search" content="Contact page of a designer portfolio site, with a portrait beside a field of red dots and a simple form for sending a message.">
+  <meta name="description" content="Send Ben Bomben a message.">
   <link rel="preload" href="../assets/fonts/N27-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/N27-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/transition.js"></script>
 </head>
-<body>
+<body class="contact">
   <header class="site-header">
     <div class="name-bar"><a class="wordmark" href="../index.html" aria-label="Ben Bomben, home"><span>BEN</span> <span>BOMBEN</span></a></div>
     <nav class="site-nav" aria-label="Main">
       <ul>
         <li><a href="../architecture/index.html">architecture</a></li>
-        <li><a href="../objects/index.html">objects</a></li>
         <li><a href="../photography/index.html">photography</a></li>
         <li><a href="../contact/index.html" aria-current="page">contact</a></li>
       </ul>
@@ -25,15 +25,53 @@
   </header>
 
   <main>
-    <section class="section coming-soon">
-      <h2 class="section-label"><span class="plus" aria-hidden="true">+</span> contact</h2>
-      <div class="section-body">
-        <p>This page is being designed. Check back soon.</p>
+    <section class="hero" aria-label="Portrait">
+      <div class="hero-media">
+        <figure class="portrait" style="margin:0"><img src="../assets/img/portrait.jpg" alt="Black and white portrait of Ben Bomben" width="260" height="325"></figure>
+        <button class="dots" type="button" aria-label="Open a random image from this site"></button>
       </div>
+    </section>
+
+    <section class="section" id="contact">
+      <h1 class="section-label"><span class="plus" aria-hidden="true">+</span> contact</h1>
+      <!-- Messages go through Web3Forms, so no email address is ever in this page.
+           Paste the access key from web3forms.com between the quotes of value="" below.
+           The key is meant to be public, your email address is not: never put that here. -->
+      <form class="section-body contact-form" action="https://api.web3forms.com/submit" method="post">
+        <input type="hidden" name="access_key" value="">
+        <input type="hidden" name="from_name" value="Ben Bomben website">
+        <div class="field">
+          <label for="name">name</label>
+          <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="name-error" data-missing="Please fill in your name.">
+          <p class="field-error" id="name-error"></p>
+        </div>
+        <div class="field">
+          <label for="email">email</label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="200" required aria-describedby="email-error" data-missing="Please fill in your email." data-wrong="Please check your email address.">
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div class="field wide">
+          <label for="subject">subject (optional)</label>
+          <input id="subject" name="subject" type="text" maxlength="150">
+        </div>
+        <div class="field wide">
+          <label for="message">message</label>
+          <textarea id="message" name="message" rows="3" maxlength="5000" required aria-describedby="message-error" data-missing="Please write a message."></textarea>
+          <p class="field-error" id="message-error"></p>
+        </div>
+        <!-- A trap for spam robots. People never see it. -->
+        <div class="trap" aria-hidden="true"><label>leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="send" type="submit">send <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 8h13M8.5 2.5 14 8l-5.5 5.5"/></svg></button>
+        <p class="form-status" role="status"></p>
+      </form>
     </section>
   </main>
 
   <script src="../js/main.js"></script>
   <script src="../js/morph.js"></script>
+  <script src="../photography/photos.js"></script>
+  <script src="../architecture/projects.js"></script>
+  <script src="../js/popups.js"></script>
+  <script src="../js/contact.js"></script>
 </body>
 </html>
