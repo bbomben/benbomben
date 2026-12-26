@@ -488,17 +488,27 @@ main {
   margin-top: calc(60 * var(--u));
 }
 
-/* Contact page: the same top half as the landing page, with a form below the line.
-   It fills one screen like the landing page, and grows when the form needs more. */
-.contact .hero {
-  flex: 1 0 auto;
-  padding-top: calc(40 * var(--u));
+/* Contact page: one screen like the landing page, standing on the bottom margin.
+   The form is on the right, the dot field below the label on the left. */
+.contact .section {
+  margin-top: auto;
+  grid-template-rows: auto 1fr;
 }
-.contact .hero-media {
+.contact main {
+  padding-top: calc(60 * var(--u));
+}
+.contact .dots {
+  grid-column: 1;
+  align-self: end;
+  justify-self: start;
+  width: calc(603 * var(--u)); /* the same size as on the landing page */
   height: calc(325 * var(--u));
+  margin: calc(40 * var(--u)) 0 0 calc(-12 * var(--u)); /* the first dots line up with the "+" */
 }
 .contact-form {
-  gap: calc(10px + 12 * var(--u)) var(--col-gap);
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: calc(14px + 20 * var(--u)) var(--col-gap);
   letter-spacing: 0.02em;
 }
 .contact-form .wide {
@@ -520,10 +530,15 @@ main {
   background: none;
   color: inherit;
   font: inherit;
+  font-size: 1.5em;
   letter-spacing: inherit;
   transition:
     border-color var(--fast) var(--ease),
     box-shadow var(--fast) var(--ease);
+}
+.field ::placeholder {
+  color: #6b6b6b;
+  opacity: 1;
 }
 .field textarea {
   resize: none;
@@ -1046,10 +1061,23 @@ a,
     gap: 8px;
   }
   .contact .section {
+    grid-template-rows: none;
     gap: 18px;
   }
-  .contact .hero-media {
-    height: min(50vw, 325 * var(--u));
+  .contact-form {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .contact .dots {
+    order: 1; /* below the form, a band of 18 x 5 */
+    width: 100%;
+    height: 25vw;
+    margin: 10px 0 0;
+    grid-template-columns: repeat(18, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+  }
+  .contact .dots i:nth-child(n + 91) {
+    display: none;
   }
   .hero-media {
     grid-column: 1;
@@ -1181,6 +1209,12 @@ a,
     grid-template-columns: 1fr;
     gap: 4px;
   }
+  .contact .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .contact .dots {
+    display: none; /* no room next to the form */
+  }
   .project-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap) 0;
@@ -1202,7 +1236,7 @@ a,
   }
   /* iPhones zoom in on a field with text smaller than this */
   .field :is(input, textarea) {
-    font-size: max(16px, 1em);
+    font-size: max(16px, 1.5em);
   }
   [data-hover]::before {
     inset: -14px -14px -14px -32px; /* covers the "+" too */

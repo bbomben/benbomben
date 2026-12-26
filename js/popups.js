@@ -30,7 +30,7 @@
         const page = doc.title.split(' · ')[0];
         for (const img of doc.querySelectorAll('main img[src]')) {
           const src = new URL(img.getAttribute('src'), base).href;
-          if (!images.has(src)) images.set(src, { src, page: img.closest('.portrait') ? 'Ben Bomben' : page, alt: img.getAttribute('alt') || '' });
+          if (!images.has(src)) images.set(src, { src, page, alt: img.getAttribute('alt') || '' });
         }
         return [...doc.querySelectorAll('a[href]')]
           .map(a => tidy(new URL(a.getAttribute('href'), base).href))
