@@ -23,7 +23,7 @@ photo-uploads/          put full-size photos here (see "Adding photos")
 tools/photos.py         makes the web-size photos and the layout
 project-uploads/        put a folder for every project here (see "Adding projects")
 tools/projects.py       makes the web-size project images, the previews and the project pages
-contact/index.html      contact form, needs a key before it can send (see "Contact form")
+contact/index.html      contact form (see "Contact form")
 influences/index.html   placeholder, linked from "about" on the landing page
 ```
 
@@ -38,7 +38,7 @@ Hover effects live in `css/style.css` (nav underline, "+" rotation), `js/main.js
 ## Contact form
 The form sends messages through [Web3Forms](https://web3forms.com), which forwards them to your inbox. Your email address is stored there and never appears in the site's code, which matters because this repository is public.
 
-To connect it, enter your email address at web3forms.com, copy the access key it sends you, and paste it in `contact/index.html` in the line `name="access_key" value=""`. The key can be public. Until then the form tells visitors that it is not connected yet and sends nothing. Send yourself a test message afterwards.
+The access key in `contact/index.html` (`name="access_key"`) says which inbox messages go to. It can be public. To use another address, enter it at web3forms.com, replace the key with the new one, and send yourself a test message. Without a key the form tells visitors that it is not connected and sends nothing.
 
 ## Hidden: objects
 `objects/` still exists, but no page links to it and search engines are asked to skip it. To bring it back, add `<li><a href="../objects/index.html">objects</a></li>` after architecture in the `<nav>` of every page (`objects/index.html` without the `../` on the landing page), and remove the `robots` line from `objects/index.html`. Run `npm run projects` to update the project pages.
