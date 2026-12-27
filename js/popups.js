@@ -11,13 +11,14 @@
   const VARY = 0.15; // each one is up to 15% bigger or smaller than that
   const GAP = 16;    // space kept between a popup and the edge of the screen, px
 
+  const script = document.currentScript.src;
   const field = document.querySelector('.dots');
   if (field) {
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const last = list => list[list.length - 1];
 
     // ---------- Find every image on the site ----------
-    const root = new URL('.', location.href).href;
+    const root = new URL('..', script).href; // the folder above js/
     const tidy = url => url.split(/[?#]/)[0].replace(/index\.html$/, '');
     const findImages = async () => {
       const images = new Map(), seen = new Set([tidy(location.href)]);

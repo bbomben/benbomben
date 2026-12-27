@@ -488,6 +488,129 @@ main {
   margin-top: calc(60 * var(--u));
 }
 
+/* Contact page: one screen like the landing page, standing on the bottom margin.
+   The form is on the right, the dot field below the label on the left. */
+.contact .section {
+  margin-top: auto;
+  grid-template-rows: auto 1fr;
+}
+.contact main {
+  padding-top: calc(60 * var(--u));
+}
+.contact .dots {
+  grid-column: 1;
+  align-self: end;
+  justify-self: start;
+  width: calc(603 * var(--u)); /* the same size as on the landing page */
+  height: calc(325 * var(--u));
+  margin: calc(40 * var(--u)) 0 0 calc(-12 * var(--u)); /* the first dots line up with the "+" */
+}
+.contact-form {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  gap: calc(14px + 20 * var(--u)) var(--col-gap);
+  letter-spacing: 0.02em;
+}
+.contact-form .wide {
+  grid-column: 1 / -1;
+}
+.field label {
+  display: block;
+}
+.field :is(input, textarea) {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 4px 0 6px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  outline: none; /* the orange line shows the focus instead */
+  appearance: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 1.5em;
+  letter-spacing: inherit;
+  transition:
+    border-color var(--fast) var(--ease),
+    box-shadow var(--fast) var(--ease);
+}
+.field ::placeholder {
+  color: #6b6b6b;
+  opacity: 1;
+}
+.field textarea {
+  resize: none;
+  field-sizing: content; /* grows with the message where the browser can */
+  min-height: calc(2.64em + 10px);
+  max-height: 16em;
+}
+.field :is(input, textarea):focus {
+  border-color: var(--accent);
+  box-shadow: 0 2px 0 var(--accent);
+}
+.field :is(input, textarea)[aria-invalid="true"] {
+  border-color: var(--dot);
+  box-shadow: 0 1px 0 var(--dot);
+}
+.contact-form .field-error {
+  padding-top: 5px;
+}
+.field-error:empty {
+  display: none;
+}
+.trap {
+  position: absolute;
+  left: -9999px;
+}
+.send {
+  position: relative;
+  justify-self: start;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  padding: 2px 0 6px;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: 700 calc(var(--nav-text) * var(--text-u))/1.32 var(--font-display);
+  letter-spacing: 0.02em;
+}
+.send::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--slow) var(--ease);
+}
+.send svg {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  transition: transform var(--slow) var(--ease);
+}
+.send:disabled {
+  opacity: 0.5;
+}
+@media (hover: hover) {
+  .send:enabled:hover::after {
+    transform: scaleX(1);
+  }
+  .send:enabled:hover svg {
+    transform: translateX(4px);
+  }
+}
+.contact-form .form-status {
+  padding-top: 2px;
+}
+
 /* Photography page. The layout is written by tools/photos.py: columns of rows,
    each row one big photo or two small ones. --r is a photo's width / height,
    so the photos in a row end up the same height, uncropped. */
@@ -865,6 +988,7 @@ html,
 }
 a,
 .dots:has(.on),
+.send:enabled,
 .popup-button,
 .viewer-button,
 .viewer-photo {
@@ -935,6 +1059,17 @@ a,
   }
   .section {
     gap: 8px;
+  }
+  .contact .section {
+    grid-template-rows: none;
+    gap: 18px;
+  }
+  .contact-form {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .contact .dots {
+    display: none; /* only next to the form, on wider screens */
   }
   .hero-media {
     grid-column: 1;
@@ -1066,6 +1201,12 @@ a,
     grid-template-columns: 1fr;
     gap: 4px;
   }
+  .contact .section {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+  .contact .dots {
+    display: none; /* no room next to the form */
+  }
   .project-page {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--gap) 0;
@@ -1079,10 +1220,15 @@ a,
 @media (pointer: coarse) {
   .site-nav a::before,
   .project-nav a::before,
+  .send::before,
   [data-hover]::before {
     content: "";
     position: absolute;
     inset: -10px -3px;
+  }
+  /* iPhones zoom in on a field with text smaller than this */
+  .field :is(input, textarea) {
+    font-size: max(16px, 1.5em);
   }
   [data-hover]::before {
     inset: -14px -14px -14px -32px; /* covers the "+" too */

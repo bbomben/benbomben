@@ -8,31 +8,40 @@ css/style.css           shared styles + design tokens (colours, fonts, spacing, 
 js/main.js              shared script (name shrinks on scroll, dot field: hover effect and clicks)
 js/morph.js             hover morphs (nav words to line graphics, "about" to a phrase)
 js/viewer.js            click a photo to expand it (photography and project pages)
-js/popups.js            image popups opened from the blue dot (landing page)
+js/popups.js            image popups opened from the blue dot (landing and contact page)
+js/contact.js           checks and sends the contact form
 js/transition.js        dissolve and focus effect when going to photography or architecture
 assets/img/             images
 assets/cursors/         pixel cursors (SVG, with PNG copies for browsers that need them)
 architecture/index.html project previews, written by "npm run projects"
 architecture/*/         a page for every project, same
 architecture/projects.js image list for the landing page popups, same
-objects/index.html      placeholder
+objects/index.html      placeholder, hidden for now (see "Hidden: objects")
 photography/index.html  photo layout, written by "npm run photos"
 photography/photos.js   photo list for the landing page popups, same
 photo-uploads/          put full-size photos here (see "Adding photos")
 tools/photos.py         makes the web-size photos and the layout
 project-uploads/        put a folder for every project here (see "Adding projects")
 tools/projects.py       makes the web-size project images, the previews and the project pages
-contact/index.html      placeholder
+contact/index.html      contact form, needs a key before it can send (see "Contact form")
 influences/index.html   placeholder, linked from "about" on the landing page
 ```
 
 ## Adding or building out a page
-1. Copy one of the placeholder folders (e.g. `objects/`) and rename it.
+1. Copy one of the placeholder folders (e.g. `influences/`) and rename it.
 2. Keep the `<header>` block identical across pages; mark the current link with `aria-current="page"`.
 3. Reuse `.section` / `.section-label` / `.section-body` for ruled sections like "+ about".
 4. Add the link to the `<nav>` on every page.
 
 Hover effects live in `css/style.css` (nav underline, "+" rotation), `js/main.js` (dot field) and `js/morph.js` (nav graphics, "about" phrase). To turn the nav graphics off, set `NAV_GRAPHICS` to `false` at the top of `js/morph.js`.
+
+## Contact form
+The form sends messages through [Web3Forms](https://web3forms.com), which forwards them to your inbox. Your email address is stored there and never appears in the site's code, which matters because this repository is public.
+
+To connect it, enter your email address at web3forms.com, copy the access key it sends you, and paste it in `contact/index.html` in the line `name="access_key" value=""`. The key can be public. Until then the form tells visitors that it is not connected yet and sends nothing. Send yourself a test message afterwards.
+
+## Hidden: objects
+`objects/` still exists, but no page links to it and search engines are asked to skip it. To bring it back, add `<li><a href="../objects/index.html">objects</a></li>` after architecture in the `<nav>` of every page (`objects/index.html` without the `../` on the landing page), and remove the `robots` line from `objects/index.html`. Run `npm run projects` to update the project pages.
 
 ## Page transition
 Choosing photography or architecture in the menu dissolves the current page, and the images of the next one come forward from blurry to in focus. Speed, blur and distance are at the top of `js/transition.js`. A page takes part when it loads that file in its `<head>`; remove the line to turn it off. It does not run for visitors who ask their device for less motion.
