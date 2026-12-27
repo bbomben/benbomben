@@ -895,6 +895,65 @@ main {
   opacity: 0;
 }
 
+/* Landing page to contact page, driven by js/contact-morph.js. The stage holds
+   the pieces on their way, the frame is where the contact page is measured. */
+.morph-frame,
+.morph-stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: calc(100 * var(--vh));
+  border: 0;
+  pointer-events: none;
+}
+.morph-frame {
+  z-index: -1;
+  visibility: hidden;
+}
+.morph-stage {
+  z-index: 3; /* below the name and the menu */
+  height: 100%;
+  overflow: hidden;
+}
+.morph-stage * {
+  position: absolute;
+}
+.morph-letter {
+  white-space: pre;
+}
+.morph-strip {
+  overflow: hidden;
+  transform-origin: 0 0;
+}
+.morph-strip img {
+  position: static;
+  width: 100%;
+  max-width: none;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.02); /* like .portrait img */
+}
+.morph-cover {
+  inset: 0;
+  background: var(--rule);
+}
+.morph-line {
+  background: var(--rule);
+}
+.morph-group {
+  inset: 0;
+}
+.morph-arrow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2; /* like .send svg */
+}
+.morphing :is(.portrait, .section-label, .section-body) {
+  visibility: hidden;
+}
+.morphing .section {
+  border-color: transparent;
+}
+
 /* Photo viewer: a clicked photo, filling the screen. See js/viewer.js */
 .viewer {
   --side: max(84px, 100 * var(--u)); /* room for the arrows */
