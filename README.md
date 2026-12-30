@@ -11,6 +11,7 @@ js/viewer.js            click a photo to expand it (photography and project page
 js/popups.js            image popups opened from the blue dot (landing and contact page)
 js/contact.js           checks and sends the contact form
 js/transition.js        dissolve and focus effect when going to photography or architecture
+js/contact-morph.js     turns the landing page into the contact page
 assets/img/             images
 assets/cursors/         pixel cursors (SVG, with PNG copies for browsers that need them)
 architecture/index.html project previews, written by "npm run projects"
@@ -45,6 +46,8 @@ The access key in `contact/index.html` (`name="access_key"`) says which inbox me
 
 ## Page transition
 Choosing photography or architecture in the menu dissolves the current page, and the images of the next one come forward from blurry to in focus. Speed, blur and distance are at the top of `js/transition.js`. A page takes part when it loads that file in its `<head>`; remove the line to turn it off. It does not run for visitors who ask their device for less motion.
+
+Choosing contact on the landing page is different: the page turns into the contact page. The dots fly to their new place, the portrait is cut into strips that become the lines of the form, and letters from the about text become its words. Speed is at the top of `js/contact-morph.js`. It measures the real contact page, so text, fields and layout can change on both pages without touching it. To turn it off, remove its `<script>` line from `index.html`. Like the image popups, it needs a web server; opened by double-clicking, the link just opens the page.
 
 ## Adding photos
 1. Put JPG, PNG, WebP or TIFF files in `photo-uploads/`. Full size is fine, around 2400px wide or more is ideal.
